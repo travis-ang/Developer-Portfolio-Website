@@ -1,11 +1,12 @@
 "use client";
 
 /*
-  An acoustic dreadnought, in Travis's lap - see Travis.tsx for who is holding it.
+  An acoustic dreadnought, lying back on the beanbag in the gaming corner -
+  see Beanbag.tsx for where it rests.
 
-  It leaned against the left wall between the bed and the bookcase until he
-  was added to the room; one guitar being played reads better than one being
-  played and another standing idle, so it moved.
+  It used to lean against the left wall between the bed and the bookcase; on
+  the beanbag it fills a corner that was empty and reads as an instrument
+  someone just put down, rather than one stored out of the way.
 
   Boxes rather than a pack model, for the same reason the cross and the dog are:
   the pack has no instrument in it. Chunky proportions and flat Lambert colour

@@ -13,7 +13,7 @@ import { MonitorScreen } from "../ui/MonitorScreen";
 import { Carpets } from "../ui/Carpets";
 import { WallCross } from "../ui/WallCross";
 import { Chin } from "../ui/Chin";
-import { Travis } from "../ui/Travis";
+import { Beanbag } from "../ui/Beanbag";
 
 
 /*
@@ -170,7 +170,7 @@ export function Room() {
         <MonitorScreen />
         <WallCross />
         <Chin />
-        <Travis />
+        <Beanbag />
       </group>
     </Canvas>
   );
