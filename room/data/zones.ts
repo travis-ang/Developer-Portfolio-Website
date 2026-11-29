@@ -57,7 +57,7 @@ export const ZONES: Record<ZoneId, Zone> = {
     id: "experience",
     label: "Experience",
     carpet: "carpetred",
-    origin: { x: -1.5, y: 0, z: -0.7 },
+    origin: { x: -1.53, y: 0, z: -0.7 },
     size: { w: 0.7, d: 0.5 },
     light: { color: "#ffb46b", intensity: 3.2 },
   },

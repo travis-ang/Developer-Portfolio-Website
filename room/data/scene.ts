@@ -234,10 +234,11 @@ export const SCENE: readonly Prop[] = [
 
   // -------------------------------------------------------------- HACKATHONS
   { id: "hackathons:table", model: "table_small", zone: "hackathons", position: { x: 0.75, y: 0, z: -1.48 }, rotationY: 0, scale: 1.7 },
-  // The pack authors the screen facing -Z, so 180 is what turns it to the open
-  // corner. Measured with four test sets on the floor, one per quarter turn,
-  // after guessing at 215 and 35 and getting an edge-on black shard both times.
-  { id: "hackathons:tv", model: "television", zone: "hackathons", position: { x: 0.75, y: 0.82, z: -1.48 }, rotationY: 180 },
+  // television measures 0.175 x 0.6 x 0.8, so its thin axis - the way the
+  // screen faces - is its own x, not z. At 180 it stood edge-on to the back
+  // wall like a fin, facing the door; a quarter turn lays its 0.8 width along
+  // the wall and turns the screen out into the room, toward the console.
+  { id: "hackathons:tv", model: "television", zone: "hackathons", position: { x: 0.75, y: 0.82, z: -1.48 }, rotationY: 90 },
   { id: "hackathons:footrest", model: "footrest", zone: "hackathons", position: { x: 1.05, y: 0, z: 0.6 }, rotationY: 0 },
   /*
     The console stands on the stool, not on the floor.
@@ -261,7 +262,7 @@ export const SCENE: readonly Prop[] = [
     gave a visitor no sense that the four belonged together. The console opens
     the group; choosing an entry from that list turns the room to its cartridge.
   */
-  { id: "hackathons:cart-1", model: "cartridge1", zone: "hackathons", position: { x: 0.4, y: 0, z: 0.4 }, rotationY: 12, anchorFor: "hackathon:0" },
+  { id: "hackathons:cart-1", model: "cartridge1", zone: "hackathons", position: { x: 0.3, y: 0, z: 0.5 }, rotationY: 12, anchorFor: "hackathon:0" },
   { id: "hackathons:cart-2", model: "cartridge2", zone: "hackathons", position: { x: 0.65, y: 0, z: 1.3 }, rotationY: -18, anchorFor: "hackathon:1" },
   { id: "hackathons:cart-3", model: "cartridge3", zone: "hackathons", position: { x: 0.3, y: 0, z: 0.95 }, rotationY: 30, anchorFor: "hackathon:2" },
   { id: "hackathons:cart-4", model: "cartridge4", zone: "hackathons", position: { x: 1.1, y: 0, z: 1.45 }, rotationY: -6, anchorFor: "hackathon:3" },
@@ -310,12 +311,12 @@ export const SCENE: readonly Prop[] = [
     board 1.02 wide and 0.28 tall - so it hangs rather than stands; on the floor
     it read as a plank someone had dropped.
   */
-  { id: "clutter:bookshelf", model: "bookshelf", zone: "projects", position: { x: 0.5, y: 1.7, z: -1.7 }, rotationY: 90 },
+  { id: "clutter:bookshelf", model: "bookshelf", zone: "projects", position: { x: 0.5, y: 1.45, z: -1.7 }, rotationY: 90 },
   { id: "clutter:book-blue", model: "bookblue", zone: "projects", position: { x: -0.1, y: 0.75, z: -1.42 }, rotationY: 8 },
   { id: "clutter:book-red", model: "bookred", zone: "projects", position: { x: -0.1, y: 0.79, z: -1.43 }, rotationY: -6 },
   { id: "clutter:book-green", model: "bookgreen", zone: "about", position: { x: -1.6, y: 0.54, z: 0.02 }, rotationY: 14 },
   { id: "clutter:book-orange", model: "bookorange", zone: "certifications", position: { x: -1.7, y: 0.66, z: -1.45 }, rotationY: -10 },
-  { id: "clutter:mug-2", model: "muglightred", zone: "projects", position: { x: 0.72, y: 1.98, z: -1.7 }, rotationY: 0 },
+  { id: "clutter:mug-2", model: "muglightred", zone: "projects", position: { x: 0.72, y: 1.73, z: -1.7 }, rotationY: 0 },
 
 ];
 

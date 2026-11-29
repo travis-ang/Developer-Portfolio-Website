@@ -108,3 +108,74 @@ describe("the floor plan", () => {
     expect(bed.position.x - 0.2875).toBeLessThan(WALL_FACE + 0.1);
   });
 });
+
+/*
+  Collisions the render would show but nothing else would catch. Sizes are
+  measured from the vendored FBX files and divided by MODEL_SCALE, the same way
+  wallArt.test.ts does it; a quarter turn swaps a model's x and z.
+*/
+describe("nothing is buried in anything else", () => {
+  test("no two rugs overlap, measured at their real size rather than the zone box", () => {
+    // Rugs render at native size, all at the same height, so any overlap is a
+    // coplanar seam that flickers as the camera moves.
+    const RUG: Record<string, { w: number; d: number }> = {
+      carpet_blue: { w: 1.55, d: 2.1 },
+      carpetred: { w: 0.775, d: 1.125 },
+      carpetcolored: { w: 1.9, d: 1.375 },
+      carpetgreen: { w: 0.425, d: 0.65 },
+    };
+    const boxes = ZONE_ORDER.map((id) => {
+      const z = ZONES[id];
+      const { w, d } = RUG[z.carpet];
+      return { id, x0: z.origin.x - w / 2, x1: z.origin.x + w / 2, z0: z.origin.z - d / 2, z1: z.origin.z + d / 2 };
+    });
+    const clashes: string[] = [];
+    for (let i = 0; i < boxes.length; i++) {
+      for (let j = i + 1; j < boxes.length; j++) {
+        const a = boxes[i];
+        const b = boxes[j];
+        if (a.x0 < b.x1 && b.x0 < a.x1 && a.z0 < b.z1 && b.z0 < a.z1) clashes.push(`${a.id} rug overlaps ${b.id} rug`);
+      }
+    }
+    expect(clashes).toEqual([]);
+  });
+
+  test("the wall shelf hangs between the TV and the blinds, through neither", () => {
+    const shelf = SCENE.find((p) => p.id === "clutter:bookshelf")!;
+    const blinds = SCENE.find((p) => p.id === "projects:blinds")!;
+    const tv = SCENE.find((p) => p.id === "hackathons:tv")!;
+    // bookshelf is 0.275 tall and 1.025 long; blinds 1.35 wide; television 0.6 tall.
+    const shelfX = [shelf.position.x - 0.5125, shelf.position.x + 0.5125];
+    const blindsX = [blinds.position.x - 0.675, blinds.position.x + 0.675];
+    const overlapX = shelfX[0] < blindsX[1] && blindsX[0] < shelfX[1];
+    if (overlapX) expect(shelf.position.y + 0.275).toBeLessThan(blinds.position.y);
+    expect(shelf.position.y).toBeGreaterThan(tv.position.y + 0.6);
+  });
+
+  /*
+    The camera looks in over the open corner at 30 degrees, so from any point
+    the line back to it climbs tan(30) * sqrt(2) = 0.816 for every step of one
+    along both x and z. A cartridge whose line passes through the stool below
+    its top is hidden behind it - which is what choosing that hackathon in the
+    panel would fly the camera to.
+  */
+  test("no cartridge is hidden behind the console's stool", () => {
+    const stool = SCENE.find((p) => p.id === "hackathons:footrest")!;
+    // footrest is 0.525 x 0.425 x 0.550, and the console adds about 0.1 on top.
+    const box = {
+      x0: stool.position.x - 0.2625, x1: stool.position.x + 0.2625,
+      z0: stool.position.z - 0.275, z1: stool.position.z + 0.275, top: 0.525,
+    };
+    const hidden = SCENE.filter((p) => p.id.startsWith("hackathons:cart-")).filter((cart) => {
+      for (let t = 0; t <= 3; t += 0.01) {
+        const x = cart.position.x + t;
+        const z = cart.position.z + t;
+        const y = 0.02 + 0.816 * t;
+        if (y > box.top) return false;
+        if (x > box.x0 && x < box.x1 && z > box.z0 && z < box.z1) return true;
+      }
+      return false;
+    }).map((p) => p.id);
+    expect(hidden).toEqual([]);
+  });
+});
