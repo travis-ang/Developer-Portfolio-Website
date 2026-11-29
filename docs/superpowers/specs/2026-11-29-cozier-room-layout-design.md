@@ -77,7 +77,7 @@ zone's carpet lands, within the goals above.
 
 After seeing the 4×4 room, it felt squishy because it held too many things,
 and the desk area looked bad. The room stays 4×4 and about fifteen props go:
-both speakers, the blue cup on the cabinet, one desk book, the Mario and
+both speakers, the red cup on the file cabinet, one desk book, the Mario and
 Pokéball posters, the wall shelf over the TV and its mug, the floor lamp, the
 sock, two of three plants, and the small certificate shelf with its book.
 
