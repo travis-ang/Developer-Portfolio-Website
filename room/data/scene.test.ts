@@ -1,6 +1,6 @@
 import { describe, expect, test } from "vitest";
 import { MODELS } from "./models";
-import { ARCHITECTURE, INTERACTIVE, SCENE } from "./scene";
+import { ARCHITECTURE, INTERACTIVE, ROOM, SCENE, WALL_FACE } from "./scene";
 import { ZONE_ORDER, ZONES } from "./zones";
 
 const models = new Set<string>(MODELS);
@@ -57,5 +57,30 @@ describe("the scene manifest", () => {
       }
     }
     expect(clashes).toEqual([]);
+  });
+});
+
+/*
+  The window and the doorway are picked by bay, so they survive a change to
+  ROOM.size. They used to be picked by hard-coded offsets that only matched a
+  five-tile wall: at four tiles neither matched and both vanished silently.
+*/
+describe("the walls", () => {
+  const back = ARCHITECTURE.filter((p) => p.id.startsWith("wall:back-"));
+
+  test("the back wall has exactly one window, second bay from the left", () => {
+    const windows = back.filter((p) => p.model === "wall_tile_window");
+    expect(windows).toHaveLength(1);
+    expect(windows[0].position.x).toBeCloseTo(-ROOM.half + 1.5);
+  });
+
+  test("the back wall has exactly one doorway, in the bay nearest the open side", () => {
+    const doors = back.filter((p) => p.model === "doorframe_house");
+    expect(doors).toHaveLength(1);
+    expect(doors[0].position.x).toBeCloseTo(ROOM.half - 0.5);
+  });
+
+  test("the wall face sits a measured 0.14 in from the wall line", () => {
+    expect(WALL_FACE).toBeCloseTo(-ROOM.half + 0.14);
   });
 });

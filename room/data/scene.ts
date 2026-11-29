@@ -63,10 +63,11 @@ export const ROOM = { size: 5, half: 2.5 } as const;
 /*
   The inner face of a wall, measured rather than assumed: a wall tile centred on
   -HALF spans a quarter of a tile either side of it, so anything hung on that
-  wall has to sit at -2.38 or nearer the middle of the room. Two rounds of art
-  vanishing into the plaster came from picking a number by eye instead.
+  wall has to sit 0.12 in from the wall line or nearer the middle of the room.
+  Two rounds of art vanishing into the plaster came from picking a number by
+  eye instead. Measured from ROOM.half so it moves when the room does.
 */
-export const WALL_FACE = -2.36;
+export const WALL_FACE = -ROOM.half + 0.14;
 
 /*
   The door leaf, flattened along its own thickness.
@@ -112,14 +113,19 @@ function buildWalls(): Prop[] {
     walls.push({
       id: `wall:left-${i}`,
       model: "wall_tile",
-      zone: offset < -1 ? "certifications" : "about",
+      zone: offset < -ROOM.half + 1.5 ? "certifications" : "about",
       position: { x: -ROOM.half, y: 0, z: offset },
       rotationY: 0,
       tint: WALL_TINT,
     });
 
-    // One bay of the back wall is the window, over the desk.
-    const isWindow = offset > -1.5 && offset < -0.5;
+    /*
+      One bay of the back wall is the window, over the desk: the second from
+      the left corner. Picked by bay rather than by offset, because offsets
+      move with ROOM.size - the old window test only matched a five-tile wall,
+      and at four tiles the window disappeared without a word.
+    */
+    const isWindow = i === 1;
     /*
       And one bay is the doorway.
 
@@ -133,11 +139,11 @@ function buildWalls(): Prop[] {
       Untinted, unlike its neighbours: the tint is there to stop white plaster
       glaring, and cooling a wooden frame to match just makes it look grey.
     */
-    const isDoorway = offset > 1.5;
+    const isDoorway = i === ROOM.size - 1;
     walls.push({
       id: `wall:back-${i}`,
       model: isDoorway ? "doorframe_house" : isWindow ? "wall_tile_window" : "wall_tile",
-      zone: offset > 0.5 ? "contact" : "projects",
+      zone: offset > ROOM.half - 2 ? "contact" : "projects",
       position: { x: offset, y: 0, z: -ROOM.half },
       rotationY: 90,
       tint: isDoorway ? undefined : WALL_TINT,
