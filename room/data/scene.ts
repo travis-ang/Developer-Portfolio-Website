@@ -173,19 +173,19 @@ export const ARCHITECTURE: readonly Prop[] = buildWalls();
 */
 export const SCENE: readonly Prop[] = [
   // ---------------------------------------------------------------- PROJECTS
-  // The desk juts out from the back wall under the window, the second bay from
-  // the left (see buildWalls). This is the heart of the room, so it gets
-  // the lamp, the speakers and the mugs nobody has washed.
-  { id: "projects:desk", model: "desk", zone: "projects", position: { x: -0.35, y: 0, z: -1.35 }, rotationY: 0 },
-  { id: "projects:chair", model: "chair", zone: "projects", position: { x: -0.35, y: 0, z: -0.45 }, rotationY: 180 },
-  { id: "projects:monitor", model: "computer_screen", zone: "projects", position: { x: -0.5, y: 0.75, z: -1.5 }, rotationY: 0, binding: "projects", anchorFor: "project:git-dummy" },
-  { id: "projects:keyboard", model: "keyboard", zone: "projects", position: { x: -0.4, y: 0.75, z: -1.13 }, rotationY: 0 },
-  { id: "projects:mouse", model: "mouse", zone: "projects", position: { x: 0.07, y: 0.75, z: -1.13 }, rotationY: 0 },
-  { id: "projects:lamp", model: "lamp", zone: "projects", position: { x: -1.0, y: 0.75, z: -1.47 }, rotationY: 0 },
-  { id: "projects:speaker-l", model: "speaker", zone: "projects", position: { x: -0.8, y: 0.75, z: -1.49 }, rotationY: 15 },
-  { id: "projects:speaker-r", model: "speaker2", zone: "projects", position: { x: 0.18, y: 0.75, z: -1.49 }, rotationY: -15 },
-  { id: "projects:cup", model: "cupblue", zone: "projects", position: { x: 0.35, y: 0.75, z: -1.28 }, rotationY: 0 },
-  { id: "projects:briefcase", model: "briefcase_black", zone: "projects", position: { x: -0.95, y: 0, z: -0.7 }, rotationY: -25, anchorFor: "project:millitary-stores-telegram-bot" },
+  // The desk runs along the back wall under the window, the second bay from
+  // the left (see buildWalls), with the monitor facing the chair. It used to
+  // jut out end-on with the monitor turned sideways and a lamp, speakers and a
+  // cup hovering off its edge; now it carries only what fits on its top, and
+  // scene.test.ts checks every one of them is actually on it.
+  { id: "projects:desk", model: "desk", zone: "projects", position: { x: -0.5, y: 0, z: -1.52 }, rotationY: 90 },
+  { id: "projects:chair", model: "chair", zone: "projects", position: { x: -0.5, y: 0, z: -0.9 }, rotationY: 180 },
+  { id: "projects:monitor", model: "computer_screen", zone: "projects", position: { x: -0.5, y: 0.75, z: -1.72 }, rotationY: 270, binding: "projects", anchorFor: "project:git-dummy" },
+  { id: "projects:keyboard", model: "keyboard", zone: "projects", position: { x: -0.5, y: 0.75, z: -1.4 }, rotationY: 270 },
+  { id: "projects:mouse", model: "mouse", zone: "projects", position: { x: -0.15, y: 0.75, z: -1.4 }, rotationY: 270 },
+  { id: "projects:lamp", model: "lamp", zone: "projects", position: { x: -0.98, y: 0.75, z: -1.7 }, rotationY: 0 },
+  { id: "projects:cup", model: "cupblue", zone: "projects", position: { x: 0.0, y: 0.75, z: -1.65 }, rotationY: 0 },
+  { id: "projects:briefcase", model: "briefcase_black", zone: "projects", position: { x: -1.32, y: 0, z: -1.4 }, rotationY: -25, anchorFor: "project:millitary-stores-telegram-bot" },
   { id: "projects:blinds", model: "blinds", zone: "projects", position: { x: -0.5, y: 1.78, z: WALL_FACE }, rotationY: 90 },
 
   // ---------------------------------------------------------- CERTIFICATIONS
@@ -208,12 +208,10 @@ export const SCENE: readonly Prop[] = [
   { id: "certifications:frame-2", model: "painting_shaman", zone: "certifications", position: { x: WALL_FACE, y: 1.78, z: -0.65 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:1" },
   { id: "certifications:frame-3", model: "painting_hyperlightdrifter", zone: "certifications", position: { x: WALL_FACE, y: 1.02, z: -1.45 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:2" },
   { id: "certifications:frame-4", model: "painting_halflife", zone: "certifications", position: { x: WALL_FACE, y: 0.9, z: -0.6 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:3" },
-  { id: "certifications:shelf", model: "bookcase_small", zone: "certifications", position: { x: -1.7, y: 0, z: -1.45 }, rotationY: 90 },
   { id: "certifications:plant", model: "plant3", zone: "certifications", position: { x: -1.72, y: 0, z: -1.72 }, rotationY: 0 },
 
   // -------------------------------------------------------------- EXPERIENCE
   { id: "experience:cabinet", model: "file_cabinet", zone: "experience", position: { x: -1.65, y: 0, z: -0.8 }, rotationY: 90, binding: "experience" },
-  { id: "experience:cup", model: "cupred", zone: "experience", position: { x: -1.65, y: 0.62, z: -0.8 }, rotationY: 0 },
 
   // ---------------------------------------------------------------- ABOUT ME
   // The bed is what turns this from an office into someone's room, and it is
@@ -226,19 +224,16 @@ export const SCENE: readonly Prop[] = [
   { id: "about:nightstand", model: "nightstand", zone: "about", position: { x: -1.65, y: 0, z: -0.05 }, rotationY: 90 },
   { id: "about:mug", model: "mugred", zone: "about", position: { x: -1.7, y: 0.5, z: -0.1 }, rotationY: 0, anchorFor: "credits" },
   { id: "about:bookcase", model: "bookcasetall", zone: "about", position: { x: -1.6, y: 0, z: 1.85 }, rotationY: 90, anchorFor: "toolkit" },
-  { id: "about:lamp-tall", model: "lamp_tall", zone: "about", position: { x: -1.25, y: 0, z: 0.05 }, rotationY: 0 },
-  { id: "about:plant", model: "plant1", zone: "about", position: { x: 0.22, y: 0, z: -1.75 }, rotationY: 0 },
   // Clothes on the floor. Nobody's room is tidy at 2am.
   { id: "about:shirt", model: "shirt", zone: "about", position: { x: -1.0, y: 0.006, z: 1.0 }, rotationY: 35 },
-  { id: "about:sock", model: "sock", zone: "about", position: { x: -0.8, y: 0.006, z: 1.4 }, rotationY: -20 },
 
   // -------------------------------------------------------------- HACKATHONS
-  { id: "hackathons:table", model: "table_small", zone: "hackathons", position: { x: 0.75, y: 0, z: -1.48 }, rotationY: 0, scale: 1.7 },
+  { id: "hackathons:table", model: "table_small", zone: "hackathons", position: { x: 0.6, y: 0, z: -1.5 }, rotationY: 0, scale: 1.7 },
   // television measures 0.175 x 0.6 x 0.8, so its thin axis - the way the
   // screen faces - is its own x, not z. At 180 it stood edge-on to the back
   // wall like a fin, facing the door; a quarter turn lays its 0.8 width along
   // the wall and turns the screen out into the room, toward the console.
-  { id: "hackathons:tv", model: "television", zone: "hackathons", position: { x: 0.75, y: 0.82, z: -1.48 }, rotationY: 90 },
+  { id: "hackathons:tv", model: "television", zone: "hackathons", position: { x: 0.6, y: 0.82, z: -1.6 }, rotationY: 90 },
   { id: "hackathons:footrest", model: "footrest", zone: "hackathons", position: { x: 1.05, y: 0, z: 0.6 }, rotationY: 0 },
   /*
     The console stands on the stool, not on the floor.
@@ -253,23 +248,24 @@ export const SCENE: readonly Prop[] = [
     is a much better read for the one thing in this corner you can click.
   */
   { id: "hackathons:nes", model: "nes", zone: "hackathons", position: { x: 1.05, y: 0.425, z: 0.6 }, rotationY: 215, binding: "hackathons" },
-  { id: "hackathons:controller", model: "nes_controller", zone: "hackathons", position: { x: 0.65, y: 0, z: 0.75 }, rotationY: 170 },
+  { id: "hackathons:controller", model: "nes_controller", zone: "hackathons", position: { x: 0.85, y: 0.03, z: 0.95 }, rotationY: 170 },
   /*
-    Cartridges out of their boxes, scattered the way they actually end up.
+    Cartridges in a stack beside the console. They were scattered across the
+    floor, which was five more loose things in a room that already had too
+    many; a pile reads as one object and still gives each hackathon a place.
 
     Not doors, but not dead either. They each opened one hackathon directly,
     which made the pile five clickable things saying almost the same thing and
     gave a visitor no sense that the four belonged together. The console opens
     the group; choosing an entry from that list turns the room to its cartridge.
   */
-  { id: "hackathons:cart-1", model: "cartridge1", zone: "hackathons", position: { x: 0.3, y: 0, z: 0.5 }, rotationY: 12, anchorFor: "hackathon:0" },
-  { id: "hackathons:cart-2", model: "cartridge2", zone: "hackathons", position: { x: 0.65, y: 0, z: 1.3 }, rotationY: -18, anchorFor: "hackathon:1" },
-  { id: "hackathons:cart-3", model: "cartridge3", zone: "hackathons", position: { x: 0.3, y: 0, z: 0.95 }, rotationY: 30, anchorFor: "hackathon:2" },
-  { id: "hackathons:cart-4", model: "cartridge4", zone: "hackathons", position: { x: 1.1, y: 0, z: 1.45 }, rotationY: -6, anchorFor: "hackathon:3" },
+  { id: "hackathons:cart-1", model: "cartridge1", zone: "hackathons", position: { x: 1.55, y: 0, z: 0.75 }, rotationY: 4, anchorFor: "hackathon:0" },
+  { id: "hackathons:cart-2", model: "cartridge2", zone: "hackathons", position: { x: 1.55, y: 0.026, z: 0.75 }, rotationY: -9, anchorFor: "hackathon:1" },
+  { id: "hackathons:cart-3", model: "cartridge3", zone: "hackathons", position: { x: 1.55, y: 0.052, z: 0.75 }, rotationY: 7, anchorFor: "hackathon:2" },
+  { id: "hackathons:cart-4", model: "cartridge4", zone: "hackathons", position: { x: 1.55, y: 0.078, z: 0.75 }, rotationY: -4, anchorFor: "hackathon:3" },
   // Five entries and four cartridge models, so the fifth reuses the first's -
   // from across the pile, where the repeat does not read as one.
-  { id: "hackathons:cart-5", model: "cartridge1", zone: "hackathons", position: { x: 1.45, y: 0, z: 1.15 }, rotationY: 24, anchorFor: "hackathon:4" },
-  { id: "hackathons:plant", model: "plant2", zone: "hackathons", position: { x: 1.75, y: 0, z: -0.5 }, rotationY: 0 },
+  { id: "hackathons:cart-5", model: "cartridge1", zone: "hackathons", position: { x: 1.55, y: 0.104, z: 0.75 }, rotationY: 11, anchorFor: "hackathon:4" },
 
   // ------------------------------------------------------------- CONTACT ME
   /*
@@ -300,23 +296,14 @@ export const SCENE: readonly Prop[] = [
   // ------------------------------------------------ Personality, on the walls
   // Wall art is mounted, not rotated - see engine/mount.ts for why a yaw alone
   // leaves a painting lying flat in mid-air.
-  // The game posters are scenery on purpose: they say who lives here without
-  // pretending to be another portfolio item to click.
-  { id: "poster:mario", model: "painting_mario", zone: "projects", position: { x: -1.45, y: 1.75, z: WALL_FACE }, rotationY: 0, mount: "wall-back" },
-  { id: "poster:pokeball", model: "painting_pokeball", zone: "contact", position: { x: -1.45, y: 1.05, z: WALL_FACE }, rotationY: 0, mount: "wall-back" },
+  // The poster is scenery on purpose: it says who lives here without
+  // pretending to be another portfolio item to click. There were three; two
+  // went when the room was decluttered, along with the shelf over the TV.
   { id: "poster:squirtle", model: "painting_squirtle", zone: "about", position: { x: WALL_FACE, y: 1.6, z: 0.9 }, rotationY: 0, mount: "wall-left" },
 
-  /*
-    A shelf and the things on it. `bookshelf` is a wall shelf in this pack - a
-    board 1.02 wide and 0.28 tall - so it hangs rather than stands; on the floor
-    it read as a plank someone had dropped.
-  */
-  { id: "clutter:bookshelf", model: "bookshelf", zone: "projects", position: { x: 0.5, y: 1.45, z: -1.7 }, rotationY: 90 },
-  { id: "clutter:book-blue", model: "bookblue", zone: "projects", position: { x: -0.1, y: 0.75, z: -1.42 }, rotationY: 8 },
-  { id: "clutter:book-red", model: "bookred", zone: "projects", position: { x: -0.1, y: 0.79, z: -1.43 }, rotationY: -6 },
+  // A book on the desk and one on the nightstand.
+  { id: "clutter:book-blue", model: "bookblue", zone: "projects", position: { x: -0.8, y: 0.75, z: -1.72 }, rotationY: 8 },
   { id: "clutter:book-green", model: "bookgreen", zone: "about", position: { x: -1.6, y: 0.54, z: 0.02 }, rotationY: 14 },
-  { id: "clutter:book-orange", model: "bookorange", zone: "certifications", position: { x: -1.7, y: 0.66, z: -1.45 }, rotationY: -10 },
-  { id: "clutter:mug-2", model: "muglightred", zone: "projects", position: { x: 0.72, y: 1.73, z: -1.7 }, rotationY: 0 },
 
 ];
 

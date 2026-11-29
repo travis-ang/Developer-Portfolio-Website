@@ -30,15 +30,18 @@ const IDLE_COLOUR = "#12305a";
   outside beside the door. Measuring from the monitor's own entry in SCENE
   means moving the desk moves the screen with it.
 
-  computer_screen is 0.475 tall and 0.10 thick along x, with its panel facing
-  +x - across the desk, not toward the keyboard, which is easy to assume and
-  wrong. The offsets put this plane just proud of that face, turned to match.
+  computer_screen is 0.475 tall and 0.10 thick along its own x, with its panel
+  facing its own +x. Turned by rotationY, that face points along
+  (cos r, -sin r) - three's yaw - so the plane sits just proud of it along
+  that line, and turns a quarter further than the monitor because a plane
+  faces its own +z, not +x.
 */
 const MONITOR = SCENE.find((p) => p.id === "projects:monitor")!;
+const YAW = MONITOR.rotationY * (Math.PI / 180);
 const AT = {
-  x: MONITOR.position.x + 0.056,
+  x: MONITOR.position.x + 0.056 * Math.cos(YAW),
   y: MONITOR.position.y + 0.29,
-  z: MONITOR.position.z,
+  z: MONITOR.position.z - 0.056 * Math.sin(YAW),
 };
 const SIZE = { w: 0.5, h: 0.28 };
 
@@ -75,7 +78,7 @@ export function MonitorScreen() {
   const texture = loaded && loaded.src === src ? loaded.texture : null;
 
   return (
-    <mesh position={[AT.x, AT.y, AT.z]} rotation={[0, Math.PI / 2, 0]}>
+    <mesh position={[AT.x, AT.y, AT.z]} rotation={[0, YAW + Math.PI / 2, 0]}>
       <planeGeometry args={[SIZE.w, SIZE.h]} />
       {/* Unlit, so the screen reads as emitting rather than being lit. */}
       <meshBasicMaterial

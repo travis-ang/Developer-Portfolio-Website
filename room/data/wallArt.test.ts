@@ -23,8 +23,6 @@ const SIZE: Record<string, { w: number; d: number }> = {
   painting_hyperlightdrifter: { w: 0.475, d: 0.675 },
   painting_halflife: { w: 1.125, d: 0.8 },
   painting_squirtle: { w: 0.575, d: 0.45 },
-  painting_mario: { w: 0.45, d: 0.3 },
-  painting_pokeball: { w: 0.575, d: 0.575 },
 };
 
 /** The ceiling: wall_tile is 2.2 tall. */

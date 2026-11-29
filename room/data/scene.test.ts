@@ -140,18 +140,6 @@ describe("nothing is buried in anything else", () => {
     expect(clashes).toEqual([]);
   });
 
-  test("the wall shelf hangs between the TV and the blinds, through neither", () => {
-    const shelf = SCENE.find((p) => p.id === "clutter:bookshelf")!;
-    const blinds = SCENE.find((p) => p.id === "projects:blinds")!;
-    const tv = SCENE.find((p) => p.id === "hackathons:tv")!;
-    // bookshelf is 0.275 tall and 1.025 long; blinds 1.35 wide; television 0.6 tall.
-    const shelfX = [shelf.position.x - 0.5125, shelf.position.x + 0.5125];
-    const blindsX = [blinds.position.x - 0.675, blinds.position.x + 0.675];
-    const overlapX = shelfX[0] < blindsX[1] && blindsX[0] < shelfX[1];
-    if (overlapX) expect(shelf.position.y + 0.275).toBeLessThan(blinds.position.y);
-    expect(shelf.position.y).toBeGreaterThan(tv.position.y + 0.6);
-  });
-
   /*
     The camera looks in over the open corner at 30 degrees, so from any point
     the line back to it climbs tan(30) * sqrt(2) = 0.816 for every step of one
@@ -177,5 +165,37 @@ describe("nothing is buried in anything else", () => {
       return false;
     }).map((p) => p.id);
     expect(hidden).toEqual([]);
+  });
+});
+
+/*
+  The desk's things, on the desk. The lamp, a speaker and a cup used to hover
+  beside it against the wall, because they were placed by eye against a desk
+  whose real footprint nobody had measured: desk is 0.675 x 0.75 x 1.275, and
+  turned along the wall its 1.275 runs across x.
+*/
+describe("the desk", () => {
+  const desk = SCENE.find((p) => p.id === "projects:desk")!;
+  const turned = desk.rotationY % 180 !== 0;
+  const halfX = (turned ? 1.275 : 0.675) / 2;
+  const halfZ = (turned ? 0.675 : 1.275) / 2;
+  const onTop = ["projects:monitor", "projects:keyboard", "projects:mouse", "projects:lamp", "projects:cup", "clutter:book-blue"];
+
+  test("runs along the back wall under the window", () => {
+    expect(turned).toBe(true);
+    expect(desk.position.x).toBeCloseTo(-ROOM.half + 1.5);
+  });
+
+  test("everything meant to be on it is on its top, inside its edges", () => {
+    const off = onTop
+      .map((id) => SCENE.find((p) => p.id === id)!)
+      .filter(
+        (p) =>
+          Math.abs(p.position.y - 0.75) > 0.01 ||
+          Math.abs(p.position.x - desk.position.x) > halfX ||
+          Math.abs(p.position.z - desk.position.z) > halfZ,
+      )
+      .map((p) => p.id);
+    expect(off).toEqual([]);
   });
 });
