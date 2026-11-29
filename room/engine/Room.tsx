@@ -121,25 +121,25 @@ export function Room() {
       })}
 
       {/* The desk lamp, sitting inside the lamp model. */}
-      <pointLight color="#ffa94d" intensity={5} distance={2.8} decay={2} position={[-1.5, 1.15, -1.9]} />
+      <pointLight color="#ffa94d" intensity={5} distance={2.8} decay={2} position={[-1.0, 1.15, -1.4]} />
 
       {/*
         Monitor glow, cool against all that warmth. A point light rather than
         the rectAreaLight this used to be: rectAreaLight only affects Standard
         and Physical materials, so against Lambert it lit precisely nothing.
       */}
-      <pointLight color="#9fd0ff" intensity={3.5} distance={2.0} decay={2} position={[-1.0, 1.1, -1.85]} />
+      <pointLight color="#9fd0ff" intensity={3.5} distance={2.0} decay={2} position={[-0.5, 1.1, -1.35]} />
 
       {/* Warm light spilling through the ajar contact door. Aimed down the
-          doorway bay, which is the wall tile centred on x 2.0. */}
+          doorway bay, which is the wall tile centred on x 1.5. */}
       <spotLight
         color="#ffd9a8"
         intensity={12}
         distance={4.5}
         angle={0.7}
         penumbra={0.8}
-        position={[2.0, 1.9, -3.2]}
-        target-position={[1.9, 0, -1.2]}
+        position={[1.5, 1.9, -2.7]}
+        target-position={[1.4, 0, -0.7]}
       />
 
       <group>

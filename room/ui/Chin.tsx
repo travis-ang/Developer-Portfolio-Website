@@ -44,10 +44,10 @@ const DARK = "#241a15";
 
   The position is the front-right corner of the blue rug, which is the one patch
   of the projects zone that is floor rather than furniture: clear of the chair
-  at x -0.85, clear of the briefcase at z -1.35, and inside the rug on all four
+  at x -0.35, clear of the briefcase at x -0.95, and inside the rug on all four
   sides. Chin.test.ts asserts each of those rather than trusting this comment.
 */
-const AT = { x: -0.28, y: 0, z: -0.78 };
+const AT = { x: 0.22, y: 0, z: -0.28 };
 const FACING = 40;
 
 /** Nose to tail plume, ear to ear, floor to crown. */

@@ -15,17 +15,19 @@ describe("the cross by the bed", () => {
     expect(offset).toBeLessThan(0.02);
   });
 
-  test("is beside the bed rather than on top of it", () => {
+  test("hangs over the head of the bed", () => {
     const bed = SCENE.find((p) => p.id === "about:bed")!;
-    const gap = CROSS_PLACEMENT.at.z - bed.position.z;
-    // bedsingle measures 0.575 deep, so half of it is 0.2875.
-    expect(gap).toBeGreaterThan(0.2875);
+    // Turned along the wall, bedsingle runs 1.10 along z, so its head end - the
+    // one toward the back of the room - is 0.55 behind its centre.
+    const head = bed.position.z - 0.55;
+    expect(CROSS_PLACEMENT.at.z).toBeGreaterThan(head);
+    expect(CROSS_PLACEMENT.at.z - head).toBeLessThan(0.35);
   });
 
   test("does not crowd the poster already on that wall", () => {
     const poster = SCENE.find((p) => p.id === "poster:squirtle")!;
     // painting_squirtle is 0.575 across, so it reaches 0.2875 either side.
-    expect(CROSS_PLACEMENT.at.z - poster.position.z).toBeGreaterThan(0.2875 + 0.11);
+    expect(Math.abs(CROSS_PLACEMENT.at.z - poster.position.z)).toBeGreaterThan(0.2875 + 0.11);
   });
 
   test("is inside the room, not past the wall it hangs on", () => {

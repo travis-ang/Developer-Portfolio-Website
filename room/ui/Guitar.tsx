@@ -29,9 +29,9 @@ const STRING = "#e0d6c0";
 /*
   Where it stands, and how far it tips.
 
-  The left wall has exactly one gap wide enough: the file cabinet's edge is at
-  z -0.30 and the bed's at z 0.56, so a 0.385 body centred at 0.13 has about
-  24cm clear either side.
+  The left wall has exactly one gap wide enough: the bed's foot is at z 1.27
+  and the tall bookcase's edge at z 1.76, so a 0.385 body centred at 1.5 just
+  fits between them with a few centimetres either side.
 
   The lean is the number that had to be worked rather than chosen. The foot has
   to stand out from the wall or the thing is not leaning, and the headstock has
@@ -42,7 +42,7 @@ const STRING = "#e0d6c0";
   Guitar.test.ts asserts both ends of that rather than trusting the arithmetic
   here.
 */
-const AT = { x: -2.1, y: 0, z: 0.13 };
+const AT = { x: -1.6, y: 0, z: 1.5 };
 const LEAN = 12;
 
 /** Floor to headstock, and the widest part of the lower bout. */

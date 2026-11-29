@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import * as THREE from "three";
 import { cardImageOf } from "@/constants/pages/types";
 import { resolveBinding } from "../data/bindings";
+import { SCENE } from "../data/scene";
 import { useRoom } from "../engine/roomState";
 
 /*
@@ -19,6 +20,30 @@ import { useRoom } from "../engine/roomState";
   idle colour for a frame every time you moved between two projects.
 */
 const IDLE_COLOUR = "#12305a";
+
+/*
+  Where the screen sits, worked from the monitor rather than written down.
+
+  It used to be a fixed point, [1.2, 1.14, -4.06], which was behind the back
+  wall and nowhere near the monitor - invisible only because the wall was big
+  enough to hide it. Shrinking the room uncovered it as a blue slab floating
+  outside beside the door. Measuring from the monitor's own entry in SCENE
+  means moving the desk moves the screen with it.
+
+  computer_screen is 0.475 tall and 0.10 thick along x, with its panel facing
+  +x - across the desk, not toward the keyboard, which is easy to assume and
+  wrong. The offsets put this plane just proud of that face, turned to match.
+*/
+const MONITOR = SCENE.find((p) => p.id === "projects:monitor")!;
+const AT = {
+  x: MONITOR.position.x + 0.056,
+  y: MONITOR.position.y + 0.29,
+  z: MONITOR.position.z,
+};
+const SIZE = { w: 0.5, h: 0.28 };
+
+/** Read by MonitorScreen.test.ts, which checks the screen is on the monitor. */
+export const SCREEN_PLACEMENT = { at: AT, size: SIZE } as const;
 
 interface Loaded {
   src: string;
@@ -50,8 +75,8 @@ export function MonitorScreen() {
   const texture = loaded && loaded.src === src ? loaded.texture : null;
 
   return (
-    <mesh position={[1.2, 1.14, -4.06]}>
-      <planeGeometry args={[0.92, 0.54]} />
+    <mesh position={[AT.x, AT.y, AT.z]} rotation={[0, Math.PI / 2, 0]}>
+      <planeGeometry args={[SIZE.w, SIZE.h]} />
       {/* Unlit, so the screen reads as emitting rather than being lit. */}
       <meshBasicMaterial
         map={texture ?? undefined}

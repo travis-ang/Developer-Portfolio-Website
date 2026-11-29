@@ -30,11 +30,11 @@ const ARMS_AT = 0.075;
   flush would leave the two surfaces coplanar and let depth-buffer rounding
   decide which one draws, the same flicker the rugs had against the floor.
 
-  z 1.35 is past the head of the bed (which is centred at 0.85 and 0.575 deep)
-  and clear of the poster already hanging at 0.85, so the two do not crowd each
-  other. y 1.5 puts it at head height above someone sitting up.
+  z 0.4 is over the head of the bed, which runs along this wall from 0.17 to
+  1.27, and clear of the poster hanging over its middle at 0.9, so the two do
+  not crowd each other. y 1.5 puts it at head height above someone sitting up.
 */
-const AT = { x: WALL_FACE + 0.004, y: 1.5, z: 1.35 };
+const AT = { x: WALL_FACE + 0.004, y: 1.5, z: 0.4 };
 
 export function WallCross() {
   // The left wall faces +x, so the bars are laid out in the z-y plane and the

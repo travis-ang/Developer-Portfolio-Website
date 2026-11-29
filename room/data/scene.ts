@@ -52,13 +52,14 @@ export interface Prop {
 /*
   The room's footprint, in tiles, where one tile is one metre.
 
-  Five. It was ten, which was a warehouse, then seven, which was still a room
-  with a lot of nothing in the middle. The look this is chasing is a doll's
-  house - furniture along every wall and barely enough floor left to stand on -
-  and you cannot light or decorate your way to that from a big empty box. A
-  small room is the thing that makes it read as lived in.
+  Four. It was ten, which was a warehouse, then seven, which was still a room
+  with a lot of nothing in the middle, then five - where everything still hugged
+  the two back walls and left the front half as bare boards. The look this is
+  chasing is a doll's house - furniture along every wall and barely enough floor
+  left to stand on - and you cannot light or decorate your way to that from a
+  big empty box. A small room is the thing that makes it read as lived in.
 */
-export const ROOM = { size: 5, half: 2.5 } as const;
+export const ROOM = { size: 4, half: 2 } as const;
 
 /*
   The inner face of a wall, measured rather than assumed: a wall tile centred on
@@ -94,7 +95,7 @@ const WALL_TINT = "#aab4cd";
 /*
   Walls, generated rather than hand-listed.
 
-  A wall_tile measures one tile across, so a five-tile wall is five of them.
+  A wall_tile measures one tile across, so a four-tile wall is four of them.
   That is a loop, not ten rows of coordinates nobody will read - and it means
   changing ROOM.size moves the walls with it instead of leaving them stranded
   mid-air.
@@ -165,27 +166,27 @@ export const ARCHITECTURE: readonly Prop[] = buildWalls();
   The floor plan, looking in over the open corner: -x is the left wall, -z is
   the back wall, +x/+z is the open front.
 
-  Everything hugs a wall. In a five-tile room that is not a style choice - it is
-  the only way six sections fit - but it is also how small rooms actually get
-  arranged, and it leaves the middle clear so the camera always has something to
-  look across.
+  Everything hugs a wall except the gaming corner, which sits out on its rug in
+  front of the TV the way a console actually gets played. In a four-tile room
+  the left wall is spoken for end to end - shelf, cabinet, nightstand, bed,
+  guitar, bookcase - which is how small rooms actually get arranged.
 */
 export const SCENE: readonly Prop[] = [
   // ---------------------------------------------------------------- PROJECTS
-  // The desk juts out from the back wall under the window, which is where the
-  // window bay lands at ROOM.size 5. This is the heart of the room, so it gets
+  // The desk juts out from the back wall under the window, the second bay from
+  // the left (see buildWalls). This is the heart of the room, so it gets
   // the lamp, the speakers and the mugs nobody has washed.
-  { id: "projects:desk", model: "desk", zone: "projects", position: { x: -0.85, y: 0, z: -1.85 }, rotationY: 0 },
-  { id: "projects:chair", model: "chair", zone: "projects", position: { x: -0.85, y: 0, z: -0.95 }, rotationY: 180 },
-  { id: "projects:monitor", model: "computer_screen", zone: "projects", position: { x: -1.0, y: 0.75, z: -2.0 }, rotationY: 0, binding: "projects", anchorFor: "project:git-dummy" },
-  { id: "projects:keyboard", model: "keyboard", zone: "projects", position: { x: -0.9, y: 0.75, z: -1.63 }, rotationY: 0 },
-  { id: "projects:mouse", model: "mouse", zone: "projects", position: { x: -0.43, y: 0.75, z: -1.63 }, rotationY: 0 },
-  { id: "projects:lamp", model: "lamp", zone: "projects", position: { x: -1.5, y: 0.75, z: -1.97 }, rotationY: 0 },
-  { id: "projects:speaker-l", model: "speaker", zone: "projects", position: { x: -1.3, y: 0.75, z: -1.99 }, rotationY: 15 },
-  { id: "projects:speaker-r", model: "speaker2", zone: "projects", position: { x: -0.32, y: 0.75, z: -1.99 }, rotationY: -15 },
-  { id: "projects:cup", model: "cupblue", zone: "projects", position: { x: -0.15, y: 0.75, z: -1.78 }, rotationY: 0 },
-  { id: "projects:briefcase", model: "briefcase_black", zone: "projects", position: { x: 0.1, y: 0, z: -1.35 }, rotationY: -25, anchorFor: "project:millitary-stores-telegram-bot" },
-  { id: "projects:blinds", model: "blinds", zone: "projects", position: { x: -1.0, y: 1.78, z: WALL_FACE }, rotationY: 90 },
+  { id: "projects:desk", model: "desk", zone: "projects", position: { x: -0.35, y: 0, z: -1.35 }, rotationY: 0 },
+  { id: "projects:chair", model: "chair", zone: "projects", position: { x: -0.35, y: 0, z: -0.45 }, rotationY: 180 },
+  { id: "projects:monitor", model: "computer_screen", zone: "projects", position: { x: -0.5, y: 0.75, z: -1.5 }, rotationY: 0, binding: "projects", anchorFor: "project:git-dummy" },
+  { id: "projects:keyboard", model: "keyboard", zone: "projects", position: { x: -0.4, y: 0.75, z: -1.13 }, rotationY: 0 },
+  { id: "projects:mouse", model: "mouse", zone: "projects", position: { x: 0.07, y: 0.75, z: -1.13 }, rotationY: 0 },
+  { id: "projects:lamp", model: "lamp", zone: "projects", position: { x: -1.0, y: 0.75, z: -1.47 }, rotationY: 0 },
+  { id: "projects:speaker-l", model: "speaker", zone: "projects", position: { x: -0.8, y: 0.75, z: -1.49 }, rotationY: 15 },
+  { id: "projects:speaker-r", model: "speaker2", zone: "projects", position: { x: 0.18, y: 0.75, z: -1.49 }, rotationY: -15 },
+  { id: "projects:cup", model: "cupblue", zone: "projects", position: { x: 0.35, y: 0.75, z: -1.28 }, rotationY: 0 },
+  { id: "projects:briefcase", model: "briefcase_black", zone: "projects", position: { x: -0.95, y: 0, z: -0.7 }, rotationY: -25, anchorFor: "project:millitary-stores-telegram-bot" },
+  { id: "projects:blinds", model: "blinds", zone: "projects", position: { x: -0.5, y: 1.78, z: WALL_FACE }, rotationY: 90 },
 
   // ---------------------------------------------------------- CERTIFICATIONS
   // Framed two-up on the back end of the left wall, above a low shelf.
@@ -203,39 +204,41 @@ export const SCENE: readonly Prop[] = [
     the model's own width and depth. scene.test.ts recomputes those rectangles
     from measured sizes and fails if any two touch.
   */
-  { id: "certifications:frame-1", model: "painting_lighthouse", zone: "certifications", position: { x: WALL_FACE, y: 1.72, z: -1.95 }, rotationY: 0, mount: "wall-left", binding: "certifications", anchorFor: "certificate:0" },
-  { id: "certifications:frame-2", model: "painting_shaman", zone: "certifications", position: { x: WALL_FACE, y: 1.78, z: -1.15 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:1" },
-  { id: "certifications:frame-3", model: "painting_hyperlightdrifter", zone: "certifications", position: { x: WALL_FACE, y: 1.02, z: -1.95 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:2" },
-  { id: "certifications:frame-4", model: "painting_halflife", zone: "certifications", position: { x: WALL_FACE, y: 0.90, z: -1.10 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:3" },
-  { id: "certifications:shelf", model: "bookcase_small", zone: "certifications", position: { x: -2.2, y: 0, z: -1.95 }, rotationY: 90 },
-  { id: "certifications:plant", model: "plant3", zone: "certifications", position: { x: -2.2, y: 0, z: -2.3 }, rotationY: 0 },
+  { id: "certifications:frame-1", model: "painting_lighthouse", zone: "certifications", position: { x: WALL_FACE, y: 1.72, z: -1.45 }, rotationY: 0, mount: "wall-left", binding: "certifications", anchorFor: "certificate:0" },
+  { id: "certifications:frame-2", model: "painting_shaman", zone: "certifications", position: { x: WALL_FACE, y: 1.78, z: -0.65 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:1" },
+  { id: "certifications:frame-3", model: "painting_hyperlightdrifter", zone: "certifications", position: { x: WALL_FACE, y: 1.02, z: -1.45 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:2" },
+  { id: "certifications:frame-4", model: "painting_halflife", zone: "certifications", position: { x: WALL_FACE, y: 0.9, z: -0.6 }, rotationY: 0, mount: "wall-left", anchorFor: "certificate:3" },
+  { id: "certifications:shelf", model: "bookcase_small", zone: "certifications", position: { x: -1.7, y: 0, z: -1.45 }, rotationY: 90 },
+  { id: "certifications:plant", model: "plant3", zone: "certifications", position: { x: -1.72, y: 0, z: -1.72 }, rotationY: 0 },
 
   // -------------------------------------------------------------- EXPERIENCE
-  { id: "experience:cabinet", model: "file_cabinet", zone: "experience", position: { x: -2.15, y: 0, z: -0.55 }, rotationY: 90, binding: "experience" },
-  { id: "experience:drawer", model: "drawer", zone: "experience", position: { x: -2.15, y: 0, z: -1.3 }, rotationY: 90 },
-  { id: "experience:cup", model: "cupred", zone: "experience", position: { x: -2.15, y: 0.62, z: -0.55 }, rotationY: 0 },
+  { id: "experience:cabinet", model: "file_cabinet", zone: "experience", position: { x: -1.65, y: 0, z: -0.8 }, rotationY: 90, binding: "experience" },
+  { id: "experience:cup", model: "cupred", zone: "experience", position: { x: -1.65, y: 0.62, z: -0.8 }, rotationY: 0 },
 
   // ---------------------------------------------------------------- ABOUT ME
   // The bed is what turns this from an office into someone's room, and it is
-  // the honest object to hang "about me" on. It is 1.10 long and 0.58 wide, so
-  // it runs along the left wall rather than across it.
-  { id: "about:bed", model: "bedsingle", zone: "about", position: { x: -2.05, y: 0, z: 0.85 }, rotationY: 0, binding: "about" },
-  { id: "about:nightstand", model: "nightstand", zone: "about", position: { x: -2.15, y: 0, z: 1.65 }, rotationY: 90 },
-  { id: "about:mug", model: "mugred", zone: "about", position: { x: -2.2, y: 0.5, z: 1.6 }, rotationY: 0, anchorFor: "credits" },
-  { id: "about:bookcase", model: "bookcasetall", zone: "about", position: { x: -2.1, y: 0, z: 2.15 }, rotationY: 90, anchorFor: "toolkit" },
-  { id: "about:lamp-tall", model: "lamp_tall", zone: "about", position: { x: -1.35, y: 0, z: 1.7 }, rotationY: 0 },
-  { id: "about:plant", model: "plant1", zone: "about", position: { x: -1.1, y: 0, z: 2.25 }, rotationY: 0 },
+  // the honest object to hang "about me" on. It is 1.10 long along its own x,
+  // so unturned it stuck straight out from the wall like a cot parked sideways;
+  // a quarter turn lays it along the wall, head by the nightstand. The tall
+  // bookcase stands past its foot, because its old place by the head would sit
+  // in front of the big Half-Life frame.
+  { id: "about:bed", model: "bedsingle", zone: "about", position: { x: -1.57, y: 0, z: 0.72 }, rotationY: 90, binding: "about" },
+  { id: "about:nightstand", model: "nightstand", zone: "about", position: { x: -1.65, y: 0, z: -0.05 }, rotationY: 90 },
+  { id: "about:mug", model: "mugred", zone: "about", position: { x: -1.7, y: 0.5, z: -0.1 }, rotationY: 0, anchorFor: "credits" },
+  { id: "about:bookcase", model: "bookcasetall", zone: "about", position: { x: -1.6, y: 0, z: 1.85 }, rotationY: 90, anchorFor: "toolkit" },
+  { id: "about:lamp-tall", model: "lamp_tall", zone: "about", position: { x: -1.25, y: 0, z: 0.05 }, rotationY: 0 },
+  { id: "about:plant", model: "plant1", zone: "about", position: { x: 0.22, y: 0, z: -1.75 }, rotationY: 0 },
   // Clothes on the floor. Nobody's room is tidy at 2am.
-  { id: "about:shirt", model: "shirt", zone: "about", position: { x: -1.4, y: 0, z: 0.65 }, rotationY: 35 },
-  { id: "about:sock", model: "sock", zone: "about", position: { x: -1.15, y: 0, z: 1.0 }, rotationY: -20 },
+  { id: "about:shirt", model: "shirt", zone: "about", position: { x: -1.0, y: 0.006, z: 1.0 }, rotationY: 35 },
+  { id: "about:sock", model: "sock", zone: "about", position: { x: -0.8, y: 0.006, z: 1.4 }, rotationY: -20 },
 
   // -------------------------------------------------------------- HACKATHONS
-  { id: "hackathons:table", model: "table_small", zone: "hackathons", position: { x: 1.9, y: 0, z: 0.4 }, rotationY: 0, scale: 1.7 },
+  { id: "hackathons:table", model: "table_small", zone: "hackathons", position: { x: 0.75, y: 0, z: -1.48 }, rotationY: 0, scale: 1.7 },
   // The pack authors the screen facing -Z, so 180 is what turns it to the open
   // corner. Measured with four test sets on the floor, one per quarter turn,
   // after guessing at 215 and 35 and getting an edge-on black shard both times.
-  { id: "hackathons:tv", model: "television", zone: "hackathons", position: { x: 1.9, y: 0.82, z: 0.4 }, rotationY: 180 },
-  { id: "hackathons:footrest", model: "footrest", zone: "hackathons", position: { x: 2.15, y: 0, z: 1.45 }, rotationY: 0 },
+  { id: "hackathons:tv", model: "television", zone: "hackathons", position: { x: 0.75, y: 0.82, z: -1.48 }, rotationY: 180 },
+  { id: "hackathons:footrest", model: "footrest", zone: "hackathons", position: { x: 1.05, y: 0, z: 0.6 }, rotationY: 0 },
   /*
     The console stands on the stool, not on the floor.
 
@@ -248,8 +251,8 @@ export const SCENE: readonly Prop[] = [
     flat on the floorboards at 0.1 tall - waist height and on its own pedestal
     is a much better read for the one thing in this corner you can click.
   */
-  { id: "hackathons:nes", model: "nes", zone: "hackathons", position: { x: 2.15, y: 0.425, z: 1.45 }, rotationY: 215, binding: "hackathons" },
-  { id: "hackathons:controller", model: "nes_controller", zone: "hackathons", position: { x: 1.15, y: 0, z: 1.5 }, rotationY: 170 },
+  { id: "hackathons:nes", model: "nes", zone: "hackathons", position: { x: 1.05, y: 0.425, z: 0.6 }, rotationY: 215, binding: "hackathons" },
+  { id: "hackathons:controller", model: "nes_controller", zone: "hackathons", position: { x: 0.65, y: 0, z: 0.75 }, rotationY: 170 },
   /*
     Cartridges out of their boxes, scattered the way they actually end up.
 
@@ -258,14 +261,14 @@ export const SCENE: readonly Prop[] = [
     gave a visitor no sense that the four belonged together. The console opens
     the group; choosing an entry from that list turns the room to its cartridge.
   */
-  { id: "hackathons:cart-1", model: "cartridge1", zone: "hackathons", position: { x: 0.85, y: 0, z: 1.15 }, rotationY: 12, anchorFor: "hackathon:0" },
-  { id: "hackathons:cart-2", model: "cartridge2", zone: "hackathons", position: { x: 1.05, y: 0, z: 1.9 }, rotationY: -18, anchorFor: "hackathon:1" },
-  { id: "hackathons:cart-3", model: "cartridge3", zone: "hackathons", position: { x: 0.7, y: 0, z: 1.7 }, rotationY: 30, anchorFor: "hackathon:2" },
-  { id: "hackathons:cart-4", model: "cartridge4", zone: "hackathons", position: { x: 1.45, y: 0, z: 2.15 }, rotationY: -6, anchorFor: "hackathon:3" },
+  { id: "hackathons:cart-1", model: "cartridge1", zone: "hackathons", position: { x: 0.4, y: 0, z: 0.4 }, rotationY: 12, anchorFor: "hackathon:0" },
+  { id: "hackathons:cart-2", model: "cartridge2", zone: "hackathons", position: { x: 0.65, y: 0, z: 1.3 }, rotationY: -18, anchorFor: "hackathon:1" },
+  { id: "hackathons:cart-3", model: "cartridge3", zone: "hackathons", position: { x: 0.3, y: 0, z: 0.95 }, rotationY: 30, anchorFor: "hackathon:2" },
+  { id: "hackathons:cart-4", model: "cartridge4", zone: "hackathons", position: { x: 1.1, y: 0, z: 1.45 }, rotationY: -6, anchorFor: "hackathon:3" },
   // Five entries and four cartridge models, so the fifth reuses the first's -
   // from across the pile, where the repeat does not read as one.
-  { id: "hackathons:cart-5", model: "cartridge1", zone: "hackathons", position: { x: 1.7, y: 0, z: 1.85 }, rotationY: 24, anchorFor: "hackathon:4" },
-  { id: "hackathons:plant", model: "plant2", zone: "hackathons", position: { x: 2.3, y: 0, z: -0.35 }, rotationY: 0 },
+  { id: "hackathons:cart-5", model: "cartridge1", zone: "hackathons", position: { x: 1.45, y: 0, z: 1.15 }, rotationY: 24, anchorFor: "hackathon:4" },
+  { id: "hackathons:plant", model: "plant2", zone: "hackathons", position: { x: 1.75, y: 0, z: -0.5 }, rotationY: 0 },
 
   // ------------------------------------------------------------- CONTACT ME
   /*
@@ -276,7 +279,7 @@ export const SCENE: readonly Prop[] = [
     which means rotating one swings it about its middle rather than about a
     hinge - so the position is worked back from where the hinge should stay put.
 
-    It hinges on the RIGHT jamb, at x 2.3, z -2.36, and that is a rendering
+    It hinges on the RIGHT jamb, at x 1.8, z WALL_FACE, and that is a rendering
     decision rather than a joinery one. The camera looks into the room along
     (1, 0, 1), so a door hung the other way turns its face away and presents
     only its 0.30 edge - a brown plank standing in the room, which is exactly
@@ -285,34 +288,34 @@ export const SCENE: readonly Prop[] = [
 
     Closed is rotationY 90, the leaf being 0.80 across its own z. Open 55
     degrees from there is 145, and holding the hinge still while the model
-    rotates about its own centre puts that centre at 2.3 - 0.40 sin145,
-    -2.36 + 0.40 cos145.
+    rotates about its own centre puts that centre at 1.8 - 0.40 sin145,
+    WALL_FACE - 0.40 cos145 - that is, 1.571 and -1.532.
 
     Squashing the leaf does not move any of that: the hinge sits at local
     z +0.40, where x is zero, so scaling x pivots nothing.
   */
-  { id: "contact:door", model: "house_door", zone: "contact", position: { x: 2.071, y: 0, z: -2.032 }, rotationY: 145, scale: DOOR_SQUASH, binding: "contact" },
+  { id: "contact:door", model: "house_door", zone: "contact", position: { x: 1.571, y: 0, z: -1.532 }, rotationY: 145, scale: DOOR_SQUASH, binding: "contact" },
 
   // ------------------------------------------------ Personality, on the walls
   // Wall art is mounted, not rotated - see engine/mount.ts for why a yaw alone
   // leaves a painting lying flat in mid-air.
   // The game posters are scenery on purpose: they say who lives here without
   // pretending to be another portfolio item to click.
-  { id: "poster:mario", model: "painting_mario", zone: "projects", position: { x: 0.25, y: 1.8, z: WALL_FACE }, rotationY: 0, mount: "wall-back" },
-  { id: "poster:pokeball", model: "painting_pokeball", zone: "contact", position: { x: 0.75, y: 1.35, z: WALL_FACE }, rotationY: 0, mount: "wall-back" },
-  { id: "poster:squirtle", model: "painting_squirtle", zone: "about", position: { x: WALL_FACE, y: 1.7, z: 0.85 }, rotationY: 0, mount: "wall-left" },
+  { id: "poster:mario", model: "painting_mario", zone: "projects", position: { x: -1.45, y: 1.75, z: WALL_FACE }, rotationY: 0, mount: "wall-back" },
+  { id: "poster:pokeball", model: "painting_pokeball", zone: "contact", position: { x: -1.45, y: 1.05, z: WALL_FACE }, rotationY: 0, mount: "wall-back" },
+  { id: "poster:squirtle", model: "painting_squirtle", zone: "about", position: { x: WALL_FACE, y: 1.6, z: 0.9 }, rotationY: 0, mount: "wall-left" },
 
   /*
     A shelf and the things on it. `bookshelf` is a wall shelf in this pack - a
     board 1.02 wide and 0.28 tall - so it hangs rather than stands; on the floor
     it read as a plank someone had dropped.
   */
-  { id: "clutter:bookshelf", model: "bookshelf", zone: "projects", position: { x: 0.4, y: 1.15, z: -2.2 }, rotationY: 90 },
-  { id: "clutter:book-blue", model: "bookblue", zone: "projects", position: { x: -0.6, y: 0.75, z: -1.92 }, rotationY: 8 },
-  { id: "clutter:book-red", model: "bookred", zone: "projects", position: { x: -0.6, y: 0.79, z: -1.93 }, rotationY: -6 },
-  { id: "clutter:book-green", model: "bookgreen", zone: "about", position: { x: -2.05, y: 0.54, z: 1.72 }, rotationY: 14 },
-  { id: "clutter:book-orange", model: "bookorange", zone: "certifications", position: { x: -2.2, y: 0.66, z: -1.95 }, rotationY: -10 },
-  { id: "clutter:mug-2", model: "muglightred", zone: "projects", position: { x: 0.62, y: 1.43, z: -2.2 }, rotationY: 0 },
+  { id: "clutter:bookshelf", model: "bookshelf", zone: "projects", position: { x: 0.5, y: 1.7, z: -1.7 }, rotationY: 90 },
+  { id: "clutter:book-blue", model: "bookblue", zone: "projects", position: { x: -0.1, y: 0.75, z: -1.42 }, rotationY: 8 },
+  { id: "clutter:book-red", model: "bookred", zone: "projects", position: { x: -0.1, y: 0.79, z: -1.43 }, rotationY: -6 },
+  { id: "clutter:book-green", model: "bookgreen", zone: "about", position: { x: -1.6, y: 0.54, z: 0.02 }, rotationY: 14 },
+  { id: "clutter:book-orange", model: "bookorange", zone: "certifications", position: { x: -1.7, y: 0.66, z: -1.45 }, rotationY: -10 },
+  { id: "clutter:mug-2", model: "muglightred", zone: "projects", position: { x: 0.72, y: 1.98, z: -1.7 }, rotationY: 0 },
 
 ];
 

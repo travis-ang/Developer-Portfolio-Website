@@ -84,3 +84,27 @@ describe("the walls", () => {
     expect(WALL_FACE).toBeCloseTo(-ROOM.half + 0.14);
   });
 });
+
+describe("the floor plan", () => {
+  // Wall art is placed on a wall face, not a floor position, so it is left to
+  // wallArt.test.ts.
+  test("every floor prop stands inside the room", () => {
+    const outside = SCENE.filter(
+      (p) => !p.mount && (Math.abs(p.position.x) > ROOM.half || Math.abs(p.position.z) > ROOM.half),
+    ).map((p) => p.id);
+    expect(outside).toEqual([]);
+  });
+
+  /*
+    bedsingle is 1.10 long along its own x. Unturned, that length runs out from
+    the left wall into the middle of the room, which is how the bed ended up
+    looking like a cot parked sideways. Turned a quarter, its 0.575 depth is
+    what runs across x, and its back edge should be against the wall.
+  */
+  test("the bed runs along the left wall, not out from it", () => {
+    const bed = SCENE.find((p) => p.id === "about:bed")!;
+    expect([90, 270, -90]).toContain(bed.rotationY);
+    expect(bed.position.x - 0.2875).toBeGreaterThanOrEqual(WALL_FACE);
+    expect(bed.position.x - 0.2875).toBeLessThan(WALL_FACE + 0.1);
+  });
+});

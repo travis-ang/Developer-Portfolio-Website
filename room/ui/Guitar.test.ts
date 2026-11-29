@@ -14,8 +14,8 @@ import { SCENE, WALL_FACE } from "../data/scene";
   FBXLoader and read Box3.setFromObject(...).getSize().
 */
 const SIZE: Record<string, { w: number; d: number }> = {
-  file_cabinet: { w: 0.5, d: 0.225 },
   bedsingle: { w: 1.1, d: 0.575 },
+  bookcasetall: { w: 0.175, d: 0.475 },
 };
 
 const DEG = Math.PI / 180;
@@ -62,10 +62,10 @@ describe("the guitar against the left wall", () => {
     expect(GUITAR_PLACEMENT.at.x).toBeGreaterThan(WALL_FACE + 0.15);
   });
 
-  test("sits in the gap between the file cabinet and the bed", () => {
+  test("sits in the gap between the foot of the bed and the tall bookcase", () => {
     const guitar = guitarSpan();
-    expect(guitar.z0).toBeGreaterThan(footprint("experience:cabinet").z1);
-    expect(guitar.z1).toBeLessThan(footprint("about:bed").z0);
+    expect(guitar.z0).toBeGreaterThan(footprint("about:bed").z1);
+    expect(guitar.z1).toBeLessThan(footprint("about:bookcase").z0);
   });
 
   test("is inside the room", () => {
