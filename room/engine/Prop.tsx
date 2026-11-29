@@ -271,7 +271,26 @@ export function InteractiveProp({ prop, hint }: { prop: Prop; hint: boolean }) {
             data-hint={hint || undefined}
             data-active={active || undefined}
             data-focused={isFocused || undefined}
-            onClick={() => openItem(binding)}
+            /*
+              A press on a sign is not a press on the room behind it.
+
+              The signs are DOM inside the element R3F listens on, so a click
+              here also bubbled into the scene, which raycast the same point
+              and ran whatever was behind the sign: bare floor hit the
+              click-away plane and close() undid the open a moment after this
+              handler made it, so the sign did nothing. Swivelling the room is
+              what changes what is behind each sign, which is why it showed up
+              after turning a lot. Each sign has its own React root below R3F's
+              listener, so stopping the event here stops it before the scene
+              sees it - the same "only the canvas is the room" rule CameraRig
+              applies to drags and the wheel.
+            */
+            onPointerDown={(e) => e.stopPropagation()}
+            onPointerUp={(e) => e.stopPropagation()}
+            onClick={(e) => {
+              e.stopPropagation();
+              openItem(binding);
+            }}
             onPointerEnter={() => {
               setSignHover(true);
               setHovered(prop.id);
