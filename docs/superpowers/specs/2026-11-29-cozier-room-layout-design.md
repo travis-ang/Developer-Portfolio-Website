@@ -86,3 +86,13 @@ facing the chair, and holds only the monitor, keyboard, mouse, lamp, a cup
 and a book, each tested to be on its top. The five cartridges are stacked
 beside the console rather than strewn across the floor; they stay because
 each is where the camera flies for its hackathon.
+
+## Revision: Travis playing guitar (2026-11-29)
+
+The gaming corner felt empty, so a voxel figure of Travis now leans back in a
+beanbag at its front, playing the guitar, with music notes drifting up beside
+him. He is built from boxes like the dog, at a finer grain, from the About Me
+portrait: messy black hair with a swept fringe, closed smiling eyes (solid
+dark eyes read as creepy), a cream T-shirt, black trousers, white trainers.
+The guitar that leaned on the left wall moved into his hands. He is scenery,
+not clickable, and the notes hold still under reduced motion.

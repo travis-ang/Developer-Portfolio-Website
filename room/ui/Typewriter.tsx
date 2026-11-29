@@ -88,7 +88,7 @@ function subscribeToMotion(onChange: () => void): () => void {
 
 // The server cannot know, so it renders the animated version; the client
 // corrects it on hydration.
-function usePrefersReducedMotion(): boolean {
+export function usePrefersReducedMotion(): boolean {
   return useSyncExternalStore(
     subscribeToMotion,
     () => window.matchMedia(REDUCED_MOTION).matches,

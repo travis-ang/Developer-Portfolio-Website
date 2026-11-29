@@ -1,9 +1,11 @@
 "use client";
 
-import { ROOM, WALL_FACE } from "../data/scene";
-
 /*
-  An acoustic dreadnought, leaning against the left wall at the head of the bed.
+  An acoustic dreadnought, in Travis's lap - see Travis.tsx for who is holding it.
+
+  It leaned against the left wall between the bed and the bookcase until he
+  was added to the room; one guitar being played reads better than one being
+  played and another standing idle, so it moved.
 
   Boxes rather than a pack model, for the same reason the cross and the dog are:
   the pack has no instrument in it. Chunky proportions and flat Lambert colour
@@ -12,11 +14,11 @@ import { ROOM, WALL_FACE } from "../data/scene";
   It is scenery. See scene.ts on why exactly six things in this room are
   clickable.
 
-  Modelled standing upright along +y with its face toward +x, and tipped onto
-  the wall by the group's own z rotation. Building it upright and leaning it
-  once is what keeps every measurement below readable as a guitar's own
-  dimensions - a dreadnought is a 0.51 body under a 0.47 neck - rather than as
-  coordinates in a tilted frame.
+  Modelled standing upright along +y with its face toward +x, and turned into
+  whatever pose holds it by the group it is placed in. Building it upright is
+  what keeps every measurement below readable as a guitar's own dimensions - a
+  dreadnought is a 0.51 body under a 0.47 neck - rather than as coordinates in
+  a tilted frame.
 */
 
 const SPRUCE = "#d8a763";
@@ -26,36 +28,15 @@ const PICKGUARD = "#b98a4e";
 const SOUNDHOLE = "#241610";
 const STRING = "#e0d6c0";
 
-/*
-  Where it stands, and how far it tips.
-
-  The left wall has exactly one gap wide enough: the bed's foot is at z 1.27
-  and the tall bookcase's edge at z 1.76, so a 0.385 body centred at 1.5 just
-  fits between them with a few centimetres either side.
-
-  The lean is the number that had to be worked rather than chosen. The foot has
-  to stand out from the wall or the thing is not leaning, and the headstock has
-  to end up within a few centimetres of the wall or it is propped against
-  nothing - and the two pull in opposite directions, because tipping it further
-  to reach the wall also swings the foot out. At 0.98 tall, 12 degrees puts the
-  foot 26cm off the wall and the headstock's back corner about 3cm from it.
-  Guitar.test.ts asserts both ends of that rather than trusting the arithmetic
-  here.
-*/
-const AT = { x: -1.6, y: 0, z: 1.5 };
-const LEAN = 12;
-
 /** Floor to headstock, and the widest part of the lower bout. */
-const HEIGHT = 0.98;
+export const GUITAR_HEIGHT = 0.98;
 const BODY_WIDTH = 0.385;
-/** The headstock's thickness - the part that ends up nearest the plaster. */
 const TOP_THICKNESS = 0.045;
 
-const DEG = Math.PI / 180;
-
-export function Guitar() {
+/** The guitar alone, foot at the origin, neck up +y, face toward +x. */
+export function GuitarShape() {
   return (
-    <group position={[AT.x, AT.y, AT.z]} rotation={[0, 0, LEAN * DEG]} name="about:guitar">
+    <group name="about:guitar">
       {/*
         The body, as three boxes: lower bout, waist, upper bout. A dreadnought's
         waist is shallow - that is what makes it a dreadnought rather than an
@@ -148,20 +129,3 @@ export function Guitar() {
     </group>
   );
 }
-
-/*
-  A guard rather than a comment. The guitar is placed by hand against a wall
-  face that is itself a measured constant, in a gap defined by two pieces of
-  furniture either side of it - and nothing in the render would complain if it
-  ended up inside the plaster, inside the bed, or standing upright in the middle
-  of the floor.
-*/
-export const GUITAR_PLACEMENT = {
-  at: AT,
-  lean: LEAN,
-  height: HEIGHT,
-  bodyWidth: BODY_WIDTH,
-  topThickness: TOP_THICKNESS,
-  wallFace: WALL_FACE,
-  roomHalf: ROOM.half,
-} as const;

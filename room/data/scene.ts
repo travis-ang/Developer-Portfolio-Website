@@ -248,7 +248,7 @@ export const SCENE: readonly Prop[] = [
     is a much better read for the one thing in this corner you can click.
   */
   { id: "hackathons:nes", model: "nes", zone: "hackathons", position: { x: 1.05, y: 0.425, z: 0.6 }, rotationY: 215, binding: "hackathons" },
-  { id: "hackathons:controller", model: "nes_controller", zone: "hackathons", position: { x: 0.85, y: 0.03, z: 0.95 }, rotationY: 170 },
+  { id: "hackathons:controller", model: "nes_controller", zone: "hackathons", position: { x: 1.0, y: 0.03, z: 1.0 }, rotationY: 170 },
   /*
     Cartridges in a stack beside the console. They were scattered across the
     floor, which was five more loose things in a room that already had too
