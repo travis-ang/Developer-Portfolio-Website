@@ -179,7 +179,7 @@ export const SCENE: readonly Prop[] = [
   // cup hovering off its edge; now it carries only what fits on its top, and
   // scene.test.ts checks every one of them is actually on it.
   { id: "projects:desk", model: "desk", zone: "projects", position: { x: -0.5, y: 0, z: -1.52 }, rotationY: 90 },
-  { id: "projects:chair", model: "chair", zone: "projects", position: { x: -0.5, y: 0, z: -0.9 }, rotationY: 180 },
+  { id: "projects:chair", model: "chair", zone: "projects", position: { x: -0.5, y: 0, z: -0.95 }, rotationY: 270 },
   { id: "projects:monitor", model: "computer_screen", zone: "projects", position: { x: -0.5, y: 0.75, z: -1.72 }, rotationY: 270, binding: "projects", anchorFor: "project:git-dummy" },
   { id: "projects:keyboard", model: "keyboard", zone: "projects", position: { x: -0.5, y: 0.75, z: -1.4 }, rotationY: 270 },
   { id: "projects:mouse", model: "mouse", zone: "projects", position: { x: -0.15, y: 0.75, z: -1.4 }, rotationY: 270 },

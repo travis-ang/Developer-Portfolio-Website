@@ -181,6 +181,19 @@ describe("the desk", () => {
   const halfZ = (turned ? 0.675 : 1.275) / 2;
   const onTop = ["projects:monitor", "projects:keyboard", "projects:mouse", "projects:lamp", "projects:cup", "clutter:book-blue"];
 
+  /*
+    The chair model's seat faces its own -x, which is easy to get wrong: it is
+    nearly square, and it took three tries - side-on at 180 and 0, back to the
+    desk at 90 - to see which way it sits. Turned by three's yaw, that facing
+    is (-cos r, sin r), and it should point at the desk.
+  */
+  test("has its chair facing it", () => {
+    const chair = SCENE.find((p) => p.id === "projects:chair")!;
+    const r = (chair.rotationY * Math.PI) / 180;
+    const toDesk = { x: desk.position.x - chair.position.x, z: desk.position.z - chair.position.z };
+    expect(-Math.cos(r) * toDesk.x + Math.sin(r) * toDesk.z).toBeGreaterThan(0.5);
+  });
+
   test("runs along the back wall under the window", () => {
     expect(turned).toBe(true);
     expect(desk.position.x).toBeCloseTo(-ROOM.half + 1.5);

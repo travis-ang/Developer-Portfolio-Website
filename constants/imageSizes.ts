@@ -66,6 +66,9 @@ export const IMAGE_SIZES: Record<string, readonly [number, number]> = {
   "/projects/millitary-stores-telegram-bot/bot.png": [450, 423],
   "/projects/millitary-stores-telegram-bot/overview.png": [1108, 537],
   "/projects/millitary-stores-telegram-bot/reporting.png": [474, 340],
+  "/projects/superstars-i-vs-we/data.png": [2400, 1040],
+  "/projects/superstars-i-vs-we/distinctive-words.png": [2400, 1240],
+  "/projects/superstars-i-vs-we/main-result.png": [2400, 1240],
 };
 
 /**
