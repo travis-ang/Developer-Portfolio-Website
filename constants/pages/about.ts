@@ -47,7 +47,7 @@ export const ABOUT: AboutData = {
     {
       label: "Background",
       paragraphs: [
-        "Second year at Nanyang Technological University reading Data Science and Artificial Intelligence, looking for my next internship. So far I have built automation systems at LaLaGreen, shipped a desktop Git client with installers, and reached the finals of BrainHack Code EXP 2026.",
+        "Second year at Nanyang Technological University reading Data Science and Artificial Intelligence, currently interning in data governance at Shopee's President's Office. Before that I built automation systems at LaLaGreen, shipped a desktop Git client with installers, and reached the finals of BrainHack Code EXP 2026.",
         "I'm interested in AI applied to real operational problems. Claude Code and MCP are part of my daily workflow, and I look for repetitive work worth automating.",
       ],
       photos: [SITE_IMAGES.brainhack],

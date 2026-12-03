@@ -7,6 +7,8 @@ export interface ExperienceEntry {
   /** e.g. "Part-time", "National Service" */
   type?: string;
   location?: string;
+  /** True while the role is ongoing; the panel marks it "Current". */
+  current?: boolean;
   /** Bullets under the role. The block is skipped when empty. */
   highlights?: string[];
   /** Optional link out, e.g. to work built during the role. */
@@ -25,6 +27,20 @@ export interface CertificateEntry {
 
 /* Newest first, since the timeline renders in array order. */
 export const EXPERIENCE: ExperienceEntry[] = [
+  {
+    id: "shopee",
+    role: "Data Governance Intern",
+    organisation: "Shopee (President's Office)",
+    period: "Dec 2026 to Apr 2027",
+    type: "Internship",
+    location: "Singapore",
+    current: true,
+    highlights: [
+      "Standardise governance workflows for product development, onboarding teams onto structured tracking and documentation systems, and coordinate rollout timelines and dependencies for new initiatives.",
+      "Perform data analysis to spot anomalies and data-quality issues in governance and project-tracking data.",
+      "Partner with cross-functional teams to streamline governance controls, project tracking and process documentation.",
+    ],
+  },
   {
     id: "lalagreen",
     role: "AI and Automation Specialist",

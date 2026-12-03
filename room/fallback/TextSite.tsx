@@ -36,6 +36,7 @@ export function TextSite() {
           <article key={entry.id} id={`experience-${entry.id}`} className="space-y-1.5">
             <h3 className="font-medium">
               {entry.role} · {entry.organisation}
+              {entry.current ? " (current)" : ""}
             </h3>
             <p className="text-sm text-neutral-500">
               {entry.period}

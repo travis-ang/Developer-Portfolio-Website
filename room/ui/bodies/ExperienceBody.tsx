@@ -22,7 +22,14 @@ export function ExperienceBody({
 
       {entries.map((entry) => (
         <article key={entry.id} className="space-y-2 border-l border-amber-200/15 pl-4">
-          <h3 className="text-lg font-medium text-amber-50">{entry.role}</h3>
+          <h3 className="flex flex-wrap items-center gap-2 text-lg font-medium text-amber-50">
+            {entry.role}
+            {entry.current && (
+              <span className="rounded-full border border-emerald-300/40 bg-emerald-300/10 px-2 py-0.5 text-[0.65rem] font-medium uppercase tracking-wider text-emerald-200">
+                Current
+              </span>
+            )}
+          </h3>
           <p className="text-sm text-amber-100/60">
             {entry.organisation}
             {entry.type ? ` · ${entry.type}` : ""}
